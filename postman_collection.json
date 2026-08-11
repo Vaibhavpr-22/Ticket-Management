@@ -2,13 +2,12 @@
   "info": {
     "name": "Team 5 — Ticket Workspace & Collaboration",
     "_postman_id": "team5-ticket-workspace-v2",
-    "description": "Complete API collection for Team 5 (WRK-US-001 → WRK-US-006). Authenticate first via the Auth folder, then all other requests automatically use the access token stored in {{accessToken}}.",
+    "description": "Complete API collection for Team 5 (WRK-US-001 → WRK-US-006).\n\nAuth is external — paste your JWT into the {{accessToken}} collection variable. Every request automatically sends it as Bearer {{accessToken}}.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     { "key": "baseUrl",     "value": "http://localhost:5000",              "type": "string" },
-    { "key": "accessToken", "value": "",                                   "type": "string" },
-    { "key": "refreshToken","value": "",                                   "type": "string" },
+    { "key": "accessToken", "value": "PASTE_YOUR_JWT_HERE",               "type": "string" },
     { "key": "ticketId",    "value": "665000000000000000000010",           "type": "string" },
     { "key": "tenantId",    "value": "665000000000000000000001",           "type": "string" },
     { "key": "agentAId",    "value": "665000000000000000000020",           "type": "string" },
@@ -22,134 +21,6 @@
     "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
   },
   "item": [
-    {
-      "name": "🔐 Auth",
-      "item": [
-        {
-          "name": "Login (alice — AGENT)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "const r = pm.response.json();",
-                  "if (r.success) {",
-                  "  pm.collectionVariables.set('accessToken',  r.data.accessToken);",
-                  "  pm.collectionVariables.set('refreshToken', r.data.refreshToken);",
-                  "  pm.test('Login OK', () => pm.response.to.have.status(200));",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "auth": { "type": "noauth" },
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "url": "{{baseUrl}}/auth/login",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"alice@company.com\",\n  \"password\": \"Password123!\"\n}"
-            }
-          }
-        },
-        {
-          "name": "Login (bob — AGENT)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "const r = pm.response.json();",
-                  "if (r.success) {",
-                  "  pm.collectionVariables.set('accessToken',  r.data.accessToken);",
-                  "  pm.collectionVariables.set('refreshToken', r.data.refreshToken);",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "auth": { "type": "noauth" },
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "url": "{{baseUrl}}/auth/login",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"bob@company.com\",\n  \"password\": \"Password123!\"\n}"
-            }
-          }
-        },
-        {
-          "name": "Login (admin)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "const r = pm.response.json();",
-                  "if (r.success) {",
-                  "  pm.collectionVariables.set('accessToken',  r.data.accessToken);",
-                  "  pm.collectionVariables.set('refreshToken', r.data.refreshToken);",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "auth": { "type": "noauth" },
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "url": "{{baseUrl}}/auth/login",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@company.com\",\n  \"password\": \"AdminPass123!\"\n}"
-            }
-          }
-        },
-        {
-          "name": "Refresh Token",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "const r = pm.response.json();",
-                  "if (r.success) {",
-                  "  pm.collectionVariables.set('accessToken',  r.data.accessToken);",
-                  "  pm.collectionVariables.set('refreshToken', r.data.refreshToken);",
-                  "  pm.test('Refresh OK', () => pm.response.to.have.status(200));",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "auth": { "type": "noauth" },
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "url": "{{baseUrl}}/auth/refresh",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
-            }
-          }
-        },
-        {
-          "name": "Logout",
-          "request": {
-            "auth": { "type": "noauth" },
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "url": "{{baseUrl}}/auth/logout",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
-            }
-          }
-        }
-      ]
-    },
     {
       "name": "🎫 Tickets (SCR-5.1 / SCR-5.5)",
       "item": [

@@ -2,6 +2,12 @@ import { Request, Response, NextFunction } from "express";
 import authService from "../services/auth.service";
 import { AuthenticatedRequest } from "../types/auth.types";
 
+/**
+ * Protects every route mounted after this middleware.
+ * Expects:  Authorization: Bearer <jwt>
+ * On success attaches req.user = { userId, tenantId, role } and calls next().
+ * On failure returns 401 — no stack trace, no detail leaked to client.
+ */
 function authenticate(req: Request, res: Response, next: NextFunction): void {
     const authHeader = req.headers["authorization"];
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -11,7 +17,7 @@ function authenticate(req: Request, res: Response, next: NextFunction): void {
 
     const token = authHeader.slice(7);
     try {
-        const payload = authService.verifyAccessToken(token);
+        const payload = authService.verifyToken(token);
         (req as AuthenticatedRequest).user = payload;
         next();
     } catch {

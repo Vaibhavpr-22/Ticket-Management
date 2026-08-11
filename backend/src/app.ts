@@ -3,9 +3,8 @@ import cors from "cors";
 import dotenv from "dotenv";
 
 import errorMiddleware from "./middleware/error.middleware";
-import authenticate from "./middleware/auth.middleware";
+import authenticate    from "./middleware/auth.middleware";
 
-import authRoutes          from "./routes/auth.routes";
 import ticketRoutes        from "./routes/ticket.routes";
 import ticketMessageRoutes from "./routes/ticketMessage.routes";
 import attachmentRoutes    from "./routes/attachment.routes";
@@ -20,14 +19,12 @@ const app = express();
 app.use(cors({ origin: "http://localhost:3000", credentials: true }));
 app.use(express.json());
 
-// ── Public ─────────────────────────────────────────────────────────────────
+// ── Public ──────────────────────────────────────────────────────────────────
 app.get("/", (_req, res) => {
     res.json({ success: true, message: "Team 5 Backend Running 🚀" });
 });
 
-app.use("/auth", authRoutes);
-
-// ── Protected — JWT required from here down ─────────────────────────────────
+// ── All routes below require a valid JWT (Bearer token) ─────────────────────
 app.use(authenticate);
 
 app.use("/tickets",                      ticketRoutes);
